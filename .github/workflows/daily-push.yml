@@ -1,0 +1,56 @@
+# 每天北京时间 08:00 自动抓取并推送到微信，同时更新网页看板
+name: LNG东北三省价格日报
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC：北京时间 08:00 = UTC 00:00
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lng-daily
+  cancel-in-progress: false
+
+jobs:
+  push-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 运行抓取与推送
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
+          JLC_COOKIE: ${{ secrets.JLC_COOKIE }}
+          MS_COOKIE: ${{ secrets.MS_COOKIE }}
+          JLC_USER: ${{ secrets.JLC_USER }}
+          JLC_PASS: ${{ secrets.JLC_PASS }}
+          MS_USER: ${{ secrets.MS_USER }}
+          MS_PASS: ${{ secrets.MS_PASS }}
+          LONGZHONG_ARTICLE_URL: ${{ secrets.LONGZHONG_ARTICLE_URL }}
+        run: python run_daily.py
+
+      - name: 发布网页到 GitHub Pages
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs
+          cp site/index.html docs/index.html 2>/dev/null || true
+          cp data/latest.md docs/latest.md 2>/dev/null || true
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: update LNG report $(date -u +%F)"
+          git push
