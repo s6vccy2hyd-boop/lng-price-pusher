@@ -1,0 +1,56 @@
+# ============================================================
+# LNG 东北三省价格推送 - 配置文件
+# 敏感项（账号/Cookie/推送Token）请用环境变量或 GitHub Secrets，
+# 不要写进本文件后上传到公开仓库！
+# ============================================================
+
+# 关注省份（会自动过滤其他省份）
+provinces:
+  - 辽宁
+  - 吉林
+  - 黑龙江
+
+# 价格单位
+price_unit: 元/吨
+
+# ---------- 数据源开关 ----------
+sources:
+  # 公开源：重庆石油天然气交易中心 中国LNG厂站价格（免登录，含价格历史）
+  chinacqpgx: true
+  # 公开源：金联创 LNG东北价格指数（免登录，区域指数）
+  jlc_index: true
+  # 金联创 液厂挂牌价 / LNG接收站挂牌价（需登录 Cookie，否则自动跳过）
+  jlc_quotes: true
+  # 隆众资讯《东北LNG工厂价格汇总表》（公开预览被截断；有 Cookie 时抓全文）
+  longzhong: true
+
+# ---------- 登录态（推荐用环境变量，优先级高于这里）----------
+# 环境变量名：
+#   JLC_COOKIE   金联创 Cookie（浏览器 F12 复制 Cookie 整串）
+#   JLC_USER / JLC_PASS   金联创账号密码（仅作为 Cookie 失效时的兜底尝试）
+#   MS_COOKIE    我的钢铁网/隆众 Cookie
+#   MS_USER / MS_PASS      我的钢铁网账号密码
+#   LONGZHONG_ARTICLE_URL  若知道当日文章直链，可直接指定（跳过搜索）
+
+auth:
+  jlc_cookie: ""     # 留空则读环境变量 JLC_COOKIE
+  ms_cookie: ""      # 留空则读环境变量 MS_COOKIE
+
+# ---------- 微信推送（多通道可并存）----------
+push:
+  # 推送加 https://www.pushplus.plus/  扫码登录拿 token，免费 200 条/天
+  pushplus_token: ""          # 环境变量 PUSHPLUS_TOKEN
+  # Server酱 https://sct.ftqq.com/   环境变量 SERVERCHAN_SENDKEY
+  serverchan_sendkey: ""
+  # 企业微信群机器人 webhook（把消息发到企业微信群，再微信接收）
+  wecom_webhook: ""           # 环境变量 WECOM_WEBHOOK
+  # 任一通道配置后即可；三者可同时开
+
+# ---------- 推送时间（仅用于文档说明；真正定时由 GitHub Actions cron 控制）----------
+schedule_note: "每天北京时间 08:00（GitHub Actions cron: 0 0 * * *）"
+
+# ---------- 网页看板 ----------
+web:
+  # 生成的静态页输出目录（GitHub Pages 直接发布这个目录）
+  output_dir: site
+  title: "东北 LNG 价格日报（辽·吉·黑）"
