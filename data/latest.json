@@ -133,20 +133,5 @@
     "note": "0",
     "unit": "元/吨",
     "raw": ""
-  },
-  {
-    "source": "jlc_index",
-    "source_label": "金联创",
-    "province": "东北",
-    "company": "LNG东北价格指数",
-    "kind": "指数",
-    "date": "2026-12-13",
-    "price": 6000.0,
-    "prev_price": null,
-    "change": 0.0,
-    "change_pct": null,
-    "note": "0",
-    "unit": "元/吨",
-    "raw": ""
   }
 ]
