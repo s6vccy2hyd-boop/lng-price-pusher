@@ -5,14 +5,14 @@
     "province": "黑龙江",
     "company": "中晟国金（大庆）能源科技有限公司",
     "kind": "液厂",
-    "date": "2026-12-23",
-    "price": 7350.0,
+    "date": "2026-12-24",
+    "price": 7600.0,
     "prev_price": 7350.0,
-    "change": 0.0,
+    "change": 250.0,
     "change_pct": null,
-    "note": "持平",
+    "note": "",
     "unit": "元/吨",
-    "raw": "持平"
+    "raw": "上浮250"
   },
   {
     "source": "chinacqpgx",
@@ -20,7 +20,7 @@
     "province": "辽宁",
     "company": "中石油大连LNG",
     "kind": "接收站",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "price": 7450.0,
     "prev_price": 7450.0,
     "change": 0.0,
@@ -56,6 +56,21 @@
     "change": null,
     "change_pct": null,
     "note": "",
+    "unit": "元/吨",
+    "raw": ""
+  },
+  {
+    "source": "jlc_index",
+    "source_label": "金联创",
+    "province": "东北",
+    "company": "LNG东北价格指数",
+    "kind": "指数",
+    "date": "2026-12-24",
+    "price": 7700.0,
+    "prev_price": null,
+    "change": 100.0,
+    "change_pct": 1.32,
+    "note": "↑ 100",
     "unit": "元/吨",
     "raw": ""
   },
@@ -146,21 +161,6 @@
     "change": 250.0,
     "change_pct": 4.03,
     "note": "↑ 250",
-    "unit": "元/吨",
-    "raw": ""
-  },
-  {
-    "source": "jlc_index",
-    "source_label": "金联创",
-    "province": "东北",
-    "company": "LNG东北价格指数",
-    "kind": "指数",
-    "date": "2026-12-17",
-    "price": 6200.0,
-    "prev_price": null,
-    "change": 50.0,
-    "change_pct": 0.81,
-    "note": "↑ 50",
     "unit": "元/吨",
     "raw": ""
   }
